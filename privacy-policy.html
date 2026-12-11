@@ -42,7 +42,7 @@
 
 <main id="main" class="wrap doc">
   <h1>Privacy Policy</h1>
-  <p class="meta">Gali Ops (Android package com.galicricket.chase3d; earlier versions on this package were called Bat &amp; Tin: Cricket Golf and Gali Cricket Chase 3D)<br>Last updated: 9 December 2026</p>
+  <p class="meta">Gali Ops (Android package com.galicricket.chase3d; earlier versions on this package were called Bat &amp; Tin: Cricket Golf and Gali Cricket Chase 3D)<br>Last updated: 10 December 2026</p>
   <p>This policy explains, in plain words, what information the game Gali Ops ("the game", "we", "us") uses and why. We built the game so that it needs as little data as possible.</p>
   <nav class="toc" aria-label="Contents"><b>Contents</b><ol>
     <li><a href="#phone">Your game on your phone</a></li><li><a href="#online">Online play</a></li><li><a href="#analytics">Game analytics and crash reports</a></li>
@@ -52,10 +52,10 @@
     <li><a href="#contact">Contact</a></li><li><a href="#changes">Changes to this policy</a></li></ol></nav>
 
   <h2 id="phone">1. Your game on your phone</h2>
-  <p>There is no sign-up and no password. Your progress (heroes, hero levels, skins, coins, gems, Gali Boxes, trophies, missions, the season pass and your settings) and the player name you type are saved only on your device. The player name is never sent anywhere. Uninstalling the game or clearing its app data deletes all of it. If Android backup is on for your phone, Android may include this game data in your Google account backup; you can turn that off in your phone's backup settings.</p>
+  <p>There is no sign-up and no password. Your progress (heroes, hero levels, skins, coins, gems, Gali Boxes, trophies, missions, the season pass and your settings) and the player name you type are stored on your device. When you play online, the chosen name and the information described below are also sent to Firebase and shown to participants. Uninstalling the game or clearing its app data deletes all of it. If Android backup is on for your phone, Android may include this game data in your Google account backup; you can turn that off in your phone's backup settings.</p>
 
   <h2 id="online">2. Online play</h2>
-  <p>Gali Ops has no online play: every match is against bots on your phone, and the game does not send your matches, scores or name to any server of ours.</p>
+  <p>Online play uses Firebase Authentication to create or reuse a random anonymous user ID without asking for an email or password. Room membership contains that ID, your chosen player name, hero and skin, and match settings. Match state includes positions, health, actions, scores and placement. Firebase Realtime Database sends this data between players so a match can work. Bot matches do not need an online account. Friend rooms use a four-character code that you choose to share. There is no chat or voice; chosen names use a word filter. Room codes are a joining convenience and are not a promise of confidentiality.</p>
   <p><b>Data from earlier versions.</b> Earlier versions of the app on this package (the cricket games Bat &amp; Tin: Cricket Golf and Gali Cricket Chase 3D) had online modes. If you used them, our servers (Google Firebase and Cloudflare Workers) may still hold a random anonymous player ID, the game name and cricketer you picked, Arena Coins, matches and scores. None of it is linked to your real name, email or phone number. You can delete it at any time (see <a href="#delete">Delete your data</a>).</p>
 
   <h2 id="analytics">3. Game analytics and crash reports (Google Firebase)</h2>
@@ -66,7 +66,7 @@
     <li>device and app information (phone model, Android and WebView version, language, app version, approximate country from the IP address);</li>
     <li>crash logs and error messages from the game.</li>
   </ul>
-  <p>This data is processed by Google on our behalf under the Firebase terms. It is not linked to your name. Analytics event data is kept for 14 months; crash reports for up to 90 days.</p>
+  <p>This data is processed by Google on our behalf under the Firebase terms. It is not linked to your name. Analytics and crash reports are kept according to the Firebase project and service retention settings for usage analysis and fault investigation. Contact us for the applicable retention period or a data request.</p>
 
   <h2 id="ads">4. Advertising (Google AdMob)</h2>
   <p>The game is free and shows full-screen ads from Google AdMob between some matches. To show ads, measure them and prevent fraud, the Google Mobile Ads SDK may collect and process:</p>
@@ -80,7 +80,7 @@
   <p>How Google uses data from apps that use its services: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></p>
 
   <h2 id="purchases">5. In-app purchases (Google Play Billing)</h2>
-  <p>Optional purchases (Remove Ads, the Bag and Chest of Coins, and the monthly Season Pass) are processed entirely by Google Play. We never see or store your card or payment details. Google Play tells the game only whether a purchase succeeded, so it can give you the item, and the game can restore Remove Ads (and items bought in earlier versions of the app) on the same Google account. Google's privacy policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></p>
+  <p>When enabled on Google Play, optional purchases (Remove Ads, the Bag and Chest of Coins, and the monthly Season Pass) are processed entirely by Google Play. Purchase availability depends on the app version and store setup. We never see or store your card or payment details. Google Play tells the game only whether a purchase succeeded, so it can give you the item, and the game can restore Remove Ads (and items bought in earlier versions of the app) on the same Google account. Google's privacy policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></p>
 
   <h2 id="rating">6. Rating the game</h2>
   <p>After a few wins the game may ask Google Play to show its rating card (Google Play In-App Review). Google decides whether it appears, and your rating goes to Google Play, not to us.</p>
@@ -90,7 +90,7 @@
 
   <h2 id="permissions">8. Permissions the app uses</h2>
   <ul>
-    <li><b>Internet and network state</b>: for ads, purchases, analytics and crash reports. Matches themselves play offline.</li>
+    <li><b>Internet and network state</b>: for ads, purchases, analytics and crash reports. Bot matches play offline; multiplayer uses the network.</li>
     <li><b>Advertising ID</b>: used by AdMob for ads.</li>
     <li><b>Billing</b>: for Google Play in-app purchases.</li>
     <li><b>Vibrate</b>: for haptic feedback during play (you can turn it off in Settings).</li>
@@ -102,8 +102,9 @@
   <h2 id="retention">10. How long data is kept</h2>
   <ul>
     <li>Game data on your phone: until you clear the app's data or uninstall the game.</li>
+    <li>Current online rooms: after a normal completed match the client attempts removal. Rooms older than one hour are eligible for a bounded cleanup when players next connect; a crash, no subsequent activity or a network failure can delay deletion. This is not a guaranteed one-hour deletion deadline. Anonymous Auth accounts are separate from rooms and remain until deleted or subject to an enabled service cleanup policy.</li>
     <li>Online data from earlier versions: until you delete it in the game or ask us to (see below).</li>
-    <li>Analytics event data: 14 months. Crash reports: up to 90 days.</li>
+    <li>Analytics and crash reports: according to the Firebase project and service retention settings, for usage analysis and fault investigation. Contact support for the applicable period.</li>
     <li>Ads and purchase data held by Google: under Google's policies; you can manage it at <a href="https://myaccount.google.com">myaccount.google.com</a>.</li>
   </ul>
 
@@ -111,15 +112,15 @@
   <div class="box">
   <p>You can have your data deleted at any time:</p>
   <ul>
-    <li><b>In the game:</b> Settings &gt; <b>Delete my online data</b>. This deletes, from our server, the anonymous online account this phone used in earlier versions and its scores. Your progress and purchases on the phone stay.</li>
-    <li><b>By email:</b> write to <a href="mailto:galigamesstudio@outlook.com?subject=Delete%20my%20data%20-%20Gali%20Ops">galigamesstudio@outlook.com</a> with the subject "Delete my data - Gali Ops" and, if you can, the date you last played online or the game name you used. We delete the matching online data within 30 days and reply when it is done. You do not need to have the app installed.</li>
+    <li><b>In the game:</b> Settings &gt; <b>Delete my online data</b>. This requests deletion of the current anonymous online identity. Rooms hosted by that identity are removed; its membership and live state are removed from other rooms, and its recorded start-slot identity is replaced by an anonymous placeholder. The app also requests legacy online-data deletion when that service is available. The app reports success only after the requested operations complete; on failure, reconnect and retry or contact support. Analytics, crash, advertising and purchase records are handled separately as described here. Your progress and purchases on the phone stay.</li>
+    <li><b>By email:</b> write to <a href="mailto:galigamesstudio@outlook.com?subject=Delete%20my%20data%20-%20Gali%20Ops">galigamesstudio@outlook.com</a> with the subject "Delete my data - Gali Ops" and, if you can, the date you last played online or the game name you used. We review the request, may ask for information needed to identify the data safely, and reply with the action taken and applicable timing. You do not need to have the app installed.</li>
     <li><b>Data on your phone:</b> uninstall the game, or clear its app data in Android settings.</li>
   </ul>
-  <p>Analytics and crash data are not linked to your name and are deleted automatically after the periods in section 10. Ads, purchase and Advertising ID data are held by Google; you can manage or delete them in your Google account and Android settings.</p>
+  <p>Analytics and crash data may include pseudonymous installation identifiers and expire under the service retention settings described in section 10. Ads, purchase and Advertising ID data are held by Google; you can manage or delete them in your Google account and Android settings.</p>
   </div>
 
   <h2 id="security">12. Security</h2>
-  <p>All data the game sends (ads, purchases, analytics, crash reports and the delete request) travels over encrypted connections (HTTPS).</p>
+  <p>All data the game sends (online play, ads, purchases, analytics, crash reports and deletion requests) travels over encrypted connections (HTTPS).</p>
 
   <h2 id="contact">13. Contact</h2>
   <p>Questions, or a request to delete your data: <a href="mailto:galigamesstudio@outlook.com">galigamesstudio@outlook.com</a></p>
